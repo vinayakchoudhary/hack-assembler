@@ -7,7 +7,7 @@ class Parser:
         self.__eof = False
 
     def end_of_file(self) -> bool:
-        return self.__line == ""
+        return self.__eof
 
     def advance(self) -> None:
         self.__line = ""

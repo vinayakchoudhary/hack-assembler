@@ -4,18 +4,19 @@ class Parser:
             raise ValueError(f"{inpath}: invalid file, should end with .asm")
         self.__infile = open(inpath, "r")  # noqa: SIM115
         self.__line_number = 0
+        self.__eof = False
 
     def end_of_file(self) -> bool:
         return self.__line == ""
 
     def advance(self) -> None:
-        self.__line = self.__infile.readline()
-        self.__line_number += 1
-        if self.__line == "":
-            return
-        self.__line = self.__line.split("//")[0].strip()
-        if self.__line == "":
-            self.advance()
+        self.__line = ""
+        while self.__line == "" and not self.__eof:
+            self.__line = self.__infile.readline()
+            self.__line_number += 1
+            if self.__line == "":
+                self.__eof = True
+            self.__line = self.__line.split("//")[0].strip()
         
     def instruction_type(self) -> str:
         if self.__line[0] == '(':
